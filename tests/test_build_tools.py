@@ -172,6 +172,17 @@ class KernelToolsTest(unittest.TestCase):
         self.assertTrue((device / "recovery/root/vendor/lib/modules/1.1/old.ko").exists())
         self.assertFalse((device / "prebuilt/modules").exists())
 
+    def test_bundle_with_different_source_patches_is_rejected(self):
+        (self.dist / "touch.ko").write_bytes(elf_module())
+        self.run_prepare()
+        info_path = self.output / "kernel-info.json"
+        info = json.loads(info_path.read_text())
+        info["build_patches"] = []
+        info_path.write_text(json.dumps(info))
+        device = self.device()
+        self.run_install(self.bundle(), device, expected=1)
+        self.assertTrue((device / "recovery/root/vendor/lib/modules/1.1/old.ko").exists())
+
     def test_bundle_symlink_is_rejected(self):
         bundle = self.root / "bad.tar.gz"
         with tarfile.open(bundle, "w:gz") as archive:

@@ -48,6 +48,8 @@ Revisi sumber khusus perangkat dicatat di [config/sources.json](config/sources.j
 
 Basis kernel umum memakai `android15-6.6-2026-07`, mengikuti manifest platform upstream. Clang-r510928 mengikuti `build.config.constants` pada repo kernel dan platform Kleaf `main-kernel-build-2024`. Manifest hasil sinkronisasi dan revisi OrangeFox/vendor yang benar-benar terpakai ikut disimpan dalam artifact.
 
+Patch di `patches/kernel` menormalkan urutan dan entri default `gki_defconfig` sesuai hasil `savedefconfig` kernel ini. Pemeriksaan `check_defconfig` tetap aktif. Diff sumber yang diterapkan dan checksum patch ikut dicatat dalam bundle agar kernel bisa direproduksi.
+
 ## Verifikasi dan pengujian perangkat
 
 Pemeriksaan lokal: `python3 -m unittest discover -s tests -v`. Test memakai fixture ELF/boot image buatan untuk menguji penolakan modul salah, dependency, arsip, checksum, dan bentuk recovery. Test tersebut tidak melakukan kompilasi Android atau menguji perangkat.

@@ -17,6 +17,11 @@ MAX_ARCHIVE = 2 * 1024**3
 MODULE_NAME = re.compile(r"[A-Za-z0-9_+.\-]+\.ko\Z")
 
 
+def source_patches():
+    directory = Path(__file__).resolve().parents[1] / "patches/kernel"
+    return [{"file": path.name, "sha256": digest(path)} for path in sorted(directory.glob("*.patch"))]
+
+
 class Progress:
     def __init__(self):
         self.started = time.monotonic()
@@ -278,6 +283,7 @@ def prepare(args, progress):
             "kernel_release": release,
             "vermagic": next(iter(metadata.values()))["vermagic"],
             "kernel_source_revision": args.source_revision,
+            "build_patches": source_patches(),
             "image_sha256": digest(staging / "kernel"),
             "modules": manifest,
         }
@@ -305,6 +311,8 @@ def install(args, progress):
         info = json.loads((stage / "kernel-info.json").read_text())
         if info["device"] != "cupid" or info["kernel_source_revision"] != args.source_revision:
             raise ValueError("Perangkat atau revisi bundle berbeda dari konfigurasi build")
+        if info.get("build_patches") != source_patches():
+            raise ValueError("Patch kernel bundle berbeda dari konfigurasi build")
         if image_release(stage / "kernel") != info["kernel_release"] or digest(stage / "kernel") != info["image_sha256"]:
             raise ValueError("Image bundle tidak cocok dengan manifest")
         requested = read_load_list(stage / "modules.load")

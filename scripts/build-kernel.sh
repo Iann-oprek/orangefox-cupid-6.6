@@ -20,6 +20,12 @@ repo manifest -r -o "$WORK_DIR/kernel-sources.xml"
 [[ $(git -C vendor/xiaomi/sm8450-kernel rev-parse HEAD) == "$(source_value kernel revision)" ]]
 grep -q '^VERSION = 6$' vendor/xiaomi/sm8450-kernel/Makefile
 grep -q '^PATCHLEVEL = 6$' vendor/xiaomi/sm8450-kernel/Makefile
+for patch_file in "$PROJECT_DIR"/patches/kernel/*.patch; do
+    printf 'Menerapkan patch kernel: %s\n' "${patch_file##*/}"
+    git -C vendor/xiaomi/sm8450-kernel apply --check "$patch_file"
+    git -C vendor/xiaomi/sm8450-kernel apply "$patch_file"
+done
+git -C vendor/xiaomi/sm8450-kernel diff > "$WORK_DIR/kernel-source.patch"
 clang_dir="$PWD/prebuilts/clang/host/linux-x86/$(source_value clang directory)"
 [[ -x "$clang_dir/bin/clang" ]]
 "$clang_dir/bin/clang" --version
@@ -36,5 +42,6 @@ python3 "$PROJECT_DIR/scripts/kernel_bundle.py" prepare \
     --output "$WORK_DIR/kernel-prepared"
 cp "$PROJECT_DIR/config/sources.json" "$WORK_DIR/kernel-prepared/sources.json"
 cp "$WORK_DIR/kernel-sources.xml" "$WORK_DIR/kernel-prepared/resolved-manifest.xml"
+cp "$WORK_DIR/kernel-source.patch" "$WORK_DIR/kernel-prepared/kernel-source.patch"
 tar -C "$WORK_DIR/kernel-prepared" -czf "$ARTIFACT_DIR/kernel-bundle.tar.gz" .
 printf 'Kernel bundle: %s\n' "$ARTIFACT_DIR/kernel-bundle.tar.gz"
