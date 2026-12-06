@@ -11,6 +11,8 @@ Build melalui **GitHub Actions**, menggunakan kernel dari [Joshabys-Xiaomi-12-Or
 
 Workflow dijalankan manual dan tidak membutuhkan PAT atau repository secrets. Token workflow hanya memiliki izin baca. Log tetap diunggah saat suatu job gagal.
 
+Jika job kernel sudah berhasil dan Anda hanya memperbaiki recovery, masukkan ID run tersebut pada input `kernel_run_id`. Job kernel akan dilewati dan job recovery mengambil artifact dari run itu pada repository yang sama. Kosongkan input untuk membangun ulang semuanya. Artifact yang telah kedaluwarsa tidak bisa dipakai ulang.
+
 ## Apa yang dibangun
 
 Job pertama menyiapkan platform kernel Android 15/6.6, lalu menjalankan target Bazel/Kleaf upstream `//vendor/xiaomi/sm8450-build:sm8450_dist` dengan produk audio `cupid`. Kernel utama, modul internal, modul eksternal, dan device tree dibangun bersama. Repo kernel pengguna dipasang pada `vendor/xiaomi/sm8450-kernel`, sesuai layout build upstream.
