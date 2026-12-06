@@ -1,0 +1,16 @@
+OrangeFox UNOFFICIAL / EXPERIMENTAL - Xiaomi 12 (cupid), ROM kernel 6.6
+
+recovery.img menggunakan kernel dari boot milik ROM yang terpasang.
+Kernel tidak disisipkan ke recovery.img, mengikuti desain cupid header v4.
+Modul dalam ramdisk dibangun dari sumber yang dicatat di kernel-info.json.
+Kernel boot, DTB/DTBO, vendor_boot dan modul ROM harus kompatibel dengan
+hasil build ini. Sama-sama bertuliskan 6.6 belum membuktikan kompatibilitas ABI.
+
+kernel-bundle.tar.gz berisi Image dan modul; bukan boot.img atau paket flash.
+Workflow ini tidak mengganti kernel boot ROM secara otomatis.
+Jangan flash Image mentah ke partisi boot.
+
+Boot, layar/sentuhan, ADB, MTP, fastbootd dan dekripsi /data harus diuji di
+perangkat. Build CI yang hijau belum membuktikan fungsi-fungsi tersebut.
+Blob dekripsi diwarisi dari device tree yarpiin dan belum divalidasi untuk
+setiap ROM Android baru. Simpan recovery yang sudah bekerja untuk pemulihan.

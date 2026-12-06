@@ -1,0 +1,53 @@
+{
+  "kernel": {
+    "url": "https://github.com/Joshabys-Xiaomi-12-Org/android_kernel_xiaomi_sm8450.git",
+    "branch": "lineage-24.0-6.6",
+    "revision": "3a247a4615ee8c5b4822e944250fff0779f6ffa8"
+  },
+  "kernel_build": {
+    "url": "https://github.com/cupid-development/android_kernel_xiaomi_sm8450-build-6.6.git",
+    "revision": "76459babcb93f0335ab84bdb42e4aee43e2cade1"
+  },
+  "kernel_devicetrees": {
+    "url": "https://github.com/cupid-development/android_kernel_xiaomi_sm8450-devicetrees-6.6.git",
+    "revision": "dc045939f38feedacd4692a4bad1d8f4bbe4f9e4"
+  },
+  "kernel_modules": {
+    "url": "https://github.com/cupid-development/android_kernel_xiaomi_sm8450-modules-6.6.git",
+    "revision": "7c77ad05f438765447565a293afa75d56727b4d9"
+  },
+  "rom_common": {
+    "url": "https://github.com/Joshabys-Xiaomi-12-Org/android_device_xiaomi_sm8450-common.git",
+    "revision": "2cba56cb2ec8d9567f0476f2720e355605d7ac51"
+  },
+  "device_base": {
+    "url": "https://github.com/yarpiin/twrp_device_xiaomi_cupid.git",
+    "revision": "336289267d60efd87f7a2004785633190d542a47"
+  },
+  "fox_sync": {
+    "url": "https://gitlab.com/OrangeFox/sync.git",
+    "revision": "361607de14684e0b32f5c691d17a2b9d67e683f0"
+  },
+  "fox_recovery": {
+    "url": "https://gitlab.com/OrangeFox/bootable/Recovery.git",
+    "revision": "0a2a5b47626aca96a7fd752dbf051d859fd341e4"
+  },
+  "kernel_manifest": {
+    "url": "https://android.googlesource.com/kernel/manifest",
+    "revision": "1863b57ae47bf254a3a08d21ba6c8c2ac13ff239"
+  },
+  "kernel_common": {
+    "url": "https://android.googlesource.com/kernel/common",
+    "revision": "f61a4f489c3f7c0757c335e06b1f3792bfe48f3b"
+  },
+  "repo": {
+    "url": "https://gerrit.googlesource.com/git-repo",
+    "revision": "b5991d71283c0c3a5d31e371d34c4d976bde63fd",
+    "tag": "v2.60"
+  },
+  "clang": {
+    "url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+    "revision": "70a12c4fe88940ab2b0e6d763492dffa2f07e15a",
+    "directory": "clang-r547379"
+  }
+}

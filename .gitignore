@@ -1,0 +1,7 @@
+/.reference/
+/device/
+/work/
+/artifacts/
+/logs/
+__pycache__/
+*.pyc

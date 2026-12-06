@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="github-cupid" fetch="https://github.com/" />
+  <extend-project name="kernel/common"
+                  revision="f61a4f489c3f7c0757c335e06b1f3792bfe48f3b"
+                  upstream="android15-6.6-2026-07" />
+  <remove-project name="platform/prebuilts/clang/host/linux-x86" />
+  <project name="platform/prebuilts/clang/host/linux-x86"
+           path="prebuilts/clang/host/linux-x86" remote="aosp"
+           revision="70a12c4fe88940ab2b0e6d763492dffa2f07e15a"
+           upstream="main" clone-depth="1" />
+  <project name="Joshabys-Xiaomi-12-Org/android_kernel_xiaomi_sm8450"
+           path="vendor/xiaomi/sm8450-kernel" remote="github-cupid"
+           revision="3a247a4615ee8c5b4822e944250fff0779f6ffa8"
+           upstream="lineage-24.0-6.6" clone-depth="1" />
+  <project name="cupid-development/android_kernel_xiaomi_sm8450-build-6.6"
+           path="vendor/xiaomi/sm8450-build" remote="github-cupid"
+           revision="76459babcb93f0335ab84bdb42e4aee43e2cade1"
+           upstream="lineage-24.0-6.6" clone-depth="1" />
+  <project name="cupid-development/android_kernel_xiaomi_sm8450-devicetrees-6.6"
+           path="vendor/xiaomi/sm8450-devicetrees" remote="github-cupid"
+           revision="dc045939f38feedacd4692a4bad1d8f4bbe4f9e4"
+           upstream="lineage-24.0-6.6" clone-depth="1" />
+  <project name="cupid-development/android_kernel_xiaomi_sm8450-modules-6.6"
+           path="vendor/xiaomi/sm8450-modules" remote="github-cupid"
+           revision="7c77ad05f438765447565a293afa75d56727b4d9"
+           upstream="lineage-24.0-6.6" clone-depth="1" />
+</manifest>
