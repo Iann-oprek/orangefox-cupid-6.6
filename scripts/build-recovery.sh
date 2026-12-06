@@ -25,16 +25,7 @@ repo manifest -r -o "$WORK_DIR/fox-sources.xml"
 git -C bootable/recovery rev-parse HEAD > "$ARTIFACT_DIR/recovery/fox-revision.txt"
 git -C vendor/recovery rev-parse HEAD > "$ARTIFACT_DIR/recovery/fox-vendor-revision.txt"
 
-export FOX_BUILD_DEVICE=cupid
-export LC_ALL=C
-export TZ=UTC
-export USE_CCACHE=0
-set +u
-source build/envsetup.sh
-source "$DEVICE_DIR/vendorsetup.sh"
-lunch twrp_cupid-eng
-mka -j2 recoveryimage
-set -u
+bash "$PROJECT_DIR/scripts/compile-recovery.sh" "$DEVICE_DIR"
 
 python3 "$PROJECT_DIR/scripts/collect-recovery.py" \
     --product "$FOX_DIR/out/target/product/cupid" \

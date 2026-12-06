@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import struct
 import subprocess
 import sys
@@ -229,6 +230,65 @@ raise SystemExit(k.main())
                 child.kill()
                 child.communicate()
             watchdog.cancel()
+
+
+class RecoveryBuildTest(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        (self.root / "build").mkdir()
+        self.device = self.root / "device/xiaomi/cupid"
+        self.device.mkdir(parents=True)
+        (self.device / "vendorsetup.sh").write_text((ROOT / "device-overrides/vendorsetup.sh").read_text())
+        self.events = self.root / "events"
+        (self.root / "build/envsetup.sh").write_text("""
+lunch() {
+    printf 'lunch:%s\\n' "$*" >> "$BUILD_EVENTS"
+    [[ "$FOX_BUILD_DEVICE" == cupid ]] || return 17
+    return "$LUNCH_STATUS"
+}
+mka() {
+    printf 'mka:%s\\n' "$*" >> "$BUILD_EVENTS"
+    return "$MAKE_STATUS"
+}
+optional_cleanup() {
+    [[ -s frameworks/base/services/core/xsd/vts/Android.mk ]] && printf ''
+}
+optional_cleanup
+""")
+
+    def run_build(self, lunch_status=0, make_status=0):
+        return subprocess.run(
+            ["bash", str(ROOT / "scripts/compile-recovery.sh"), str(self.device)],
+            cwd=self.root,
+            env=dict(os.environ, BUILD_EVENTS=str(self.events), LUNCH_STATUS=str(lunch_status),
+                     MAKE_STATUS=str(make_status)),
+            capture_output=True, text=True, timeout=5,
+        )
+
+    def test_optional_envsetup_probe_does_not_abort_build(self):
+        result = self.run_build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.events.read_text().splitlines(),
+                         ["lunch:twrp_cupid-eng", "mka:-j2 recoveryimage"])
+
+    def test_failed_lunch_stops_before_compilation(self):
+        result = self.run_build(lunch_status=7)
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.events.read_text().splitlines(), ["lunch:twrp_cupid-eng"])
+
+    def test_missing_device_setup_stops_before_lunch(self):
+        (self.device / "vendorsetup.sh").unlink()
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.events.exists())
+
+    def test_failed_compilation_is_reported(self):
+        result = self.run_build(make_status=9)
+        self.assertEqual(result.returncode, 9, result.stderr)
+        self.assertEqual(self.events.read_text().splitlines(),
+                         ["lunch:twrp_cupid-eng", "mka:-j2 recoveryimage"])
 
 
 class RecoveryArtifactTest(unittest.TestCase):
