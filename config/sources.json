@@ -47,7 +47,7 @@
   },
   "clang": {
     "url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
-    "revision": "70a12c4fe88940ab2b0e6d763492dffa2f07e15a",
-    "directory": "clang-r547379"
+    "revision": "62dc563017359bca29c4a08f5f27d8ecae763462",
+    "directory": "clang-r510928"
   }
 }

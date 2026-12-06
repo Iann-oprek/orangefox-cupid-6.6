@@ -25,8 +25,7 @@ clang_dir="$PWD/prebuilts/clang/host/linux-x86/$(source_value clang directory)"
 "$clang_dir/bin/clang" --version
 
 tools/bazel run \
-    --jobs=2 --local_ram_resources=4096 --lto=thin \
-    --user_clang_toolchain="$clang_dir" \
+    --jobs=2 --local_resources=memory=4096 --lto=thin \
     --//vendor/xiaomi/sm8450-modules/qcom/opensource/audio-kernel:target_product=cupid \
     //vendor/xiaomi/sm8450-build:sm8450_dist -- \
     --destdir="$WORK_DIR/kernel-dist"

@@ -42,9 +42,9 @@ Revisi sumber khusus perangkat dicatat di [config/sources.json](config/sources.j
 | Daftar modul recovery 6.6 | [Joshaby sm8450-common](https://github.com/Joshabys-Xiaomi-12-Org/android_device_xiaomi_sm8450-common/tree/lineage-24.0-6.6) |
 | Device tree recovery dan blob | [yarpiin, ofrp-12.1](https://github.com/yarpiin/twrp_device_xiaomi_cupid/tree/ofrp-12.1) |
 | Sinkronisasi dan recovery | [OrangeFox](https://gitlab.com/OrangeFox) |
-| Toolchain | AOSP clang-r547379, revisi repo dipatok dalam manifest |
+| Toolchain | AOSP clang-r510928, revisi repo dipatok dalam manifest |
 
-Basis kernel umum memakai `android15-6.6-2026-07`, mengikuti manifest platform upstream. Clang menggunakan versi yang tersedia pada repo AOSP yang diperiksa; konfigurasi ROM saat ini menyebut clang-r639965, yang tidak ditemukan pada revisi AOSP yang diperiksa. Kompatibilitas kompilasi toolchain pilihan ini masih perlu dibuktikan oleh run CI. Manifest hasil sinkronisasi dan revisi OrangeFox/vendor yang benar-benar terpakai ikut disimpan dalam artifact.
+Basis kernel umum memakai `android15-6.6-2026-07`, mengikuti manifest platform upstream. Clang-r510928 mengikuti `build.config.constants` pada repo kernel dan platform Kleaf `main-kernel-build-2024`. Manifest hasil sinkronisasi dan revisi OrangeFox/vendor yang benar-benar terpakai ikut disimpan dalam artifact.
 
 ## Verifikasi dan pengujian perangkat
 
