@@ -29,7 +29,10 @@ fi
 git lfs install --skip-repo
 
 fetch_source repo "$WORK_DIR/tools/git-repo"
+mkdir -p "$WORK_DIR/tools/bin"
+install -m 0755 "$WORK_DIR/tools/git-repo/repo" "$WORK_DIR/tools/bin/repo"
 if [[ -n ${GITHUB_PATH:-} ]]; then
-    printf '%s\n' "$WORK_DIR/tools/git-repo" >> "$GITHUB_PATH"
+    printf '%s\n' "$WORK_DIR/tools/bin" >> "$GITHUB_PATH"
+    printf 'REPO_REV=%s\n' "$(source_value repo tag)" >> "$GITHUB_ENV"
 fi
-printf 'Repo siap. Untuk build lokal: export PATH="%s:$PATH"\n' "$WORK_DIR/tools/git-repo"
+printf 'Repo siap. Untuk build lokal: export PATH="%s:$PATH"\n' "$WORK_DIR/tools/bin"

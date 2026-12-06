@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 source "$(dirname -- "$0")/common.sh"
-export PATH="$WORK_DIR/tools/git-repo:$PATH"
+export PATH="$WORK_DIR/tools/bin:$PATH"
+export REPO_REV="$(source_value repo tag)"
 export GIT_TERMINAL_PROMPT=0
 
 require_space 48
